@@ -102,7 +102,7 @@ export default function About() {
               viewport={{ once: true, margin: "-80px" }}
             >
               <p className="text-lg text-foreground/90 leading-relaxed mb-8">
-                I am a third-year{" "}
+                I am a fourth year{" "}
                 <span className="text-primary font-medium">
                   Artificial Intelligence
                 </span>{" "}
@@ -161,7 +161,7 @@ export default function About() {
                 { label: "Location", value: "Algiers, Algeria" },
                 { label: "University", value: "ENSIA" },
                 { label: "Focus", value: "AI & Full-Stack" },
-                { label: "Year", value: "3rd Year" },
+                { label: "Year", value: "4th Year" },
               ].map((item) => (
                 <motion.div
                   key={item.label}

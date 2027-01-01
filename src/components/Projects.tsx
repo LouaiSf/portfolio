@@ -32,6 +32,17 @@ function getMonogram(title: string): string {
 
 const projects: Project[] = [
   {
+    id: 7,
+    title: "Radiolo-Json: LLM for French Radiology Reports",
+    shortTitle: "Radiolo-Json",
+    description:
+      "A fine tuned Qwen 3.5 9B that reads French radiology reports and extracts every finding, linked to RadLex and ICD 10 codes, with a web app where doctors validate each record.",
+    longDescription:
+      "Fine tuned Qwen 3.5 9B with LoRA to read French radiology reports and extract every finding with its status, side, site, and measurements, linked to RadLex and ICD 10 codes. Reached 94.5% fully correct findings on 125 validated test reports, outperforming GPT 6 and Gemini Helium. Built with a team of five a bilingual FastAPI and React app where doctors review, correct, and validate each record.",
+    tags: ["PyTorch", "LoRA", "Qwen", "NLP", "FastAPI", "React"],
+    gradient: "from-sky-500/20 to-indigo-500/20",
+  },
+  {
     id: 5,
     title: "StreetWatch — Citizen Road-Damage Reporting",
     shortTitle: "StreetWatch",
