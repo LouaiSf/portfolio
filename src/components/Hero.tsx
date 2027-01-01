@@ -342,7 +342,7 @@ export default function Hero() {
             transition={{ delay: 3.5, duration: 1 }}
             className="mt-16 flex items-center justify-center md:justify-start gap-12"
           >
-            <CounterStat value="17" label="Projects" />
+            <CounterStat value="16" label="Projects" />
             <div className="w-px h-8 bg-primary/20" />
             <CounterStat value="25+" label="Technologies" />
             <div className="w-px h-8 bg-primary/20" />
