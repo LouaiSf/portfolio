@@ -47,7 +47,7 @@ export default function Home() {
         <div className="hello">
           <h1>Louai Soufi</h1>
           <p>AI engineer and full stack developer in Algiers. I build AI systems and the apps around them.</p>
-          <div className="row"><Link className="btn" href="/explore" prefetch={false}>Explore my city in 3D</Link><a className="btn light" href={CV} {...out}>Open my CV</a></div>
+          <div className="row"><Link className="btn" href="/explore" prefetch={false}>Explore me in my city</Link><a className="btn light" href={CV} {...out}>Open my CV</a></div>
         </div>
         <a className="cue" href="#projects">
           Scroll down to see my work
