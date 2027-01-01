@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // the old address of the main page
+  redirects: async () => [{ source: "/simple", destination: "/", permanent: false }],
 };
 
 export default nextConfig;

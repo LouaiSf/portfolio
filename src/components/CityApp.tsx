@@ -97,12 +97,12 @@ export default function CityApp({ font }: { font: string }) {
       </div>
 
       <header className="bar">
-        <button className="name" onClick={() => ready && explore()}>Louai Soufi</button>
+        <Link className="name" href="/" aria-label="Louai Soufi, main page">Louai Soufi</Link>
         <button className="menu-toggle" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>{menu ? "Close" : "Menu"}</button>
         <nav id="menu" className={menu ? "open" : ""} aria-label="Main">
           {MENU.map((id) => <button key={id} disabled={!ready} aria-current={place === id ? "page" : undefined} onClick={() => visit(id)}>{id[0].toUpperCase() + id.slice(1)}</button>)}
           <a href="/louai_soufi_cv.pdf" target="_blank">CV</a>
-          <Link href="/simple">Simple version</Link>
+          <Link href="/">Main page</Link>
         </nav>
       </header>
 
@@ -115,7 +115,7 @@ export default function CityApp({ font }: { font: string }) {
         </div>
       )}
       {phase === "failed" && (
-        <div className="loading"><h1>Louai Soufi</h1><p>The 3D city cannot run in this browser. Everything is also on one simple page.</p><Link className="btn" href="/simple">Open the simple version</Link></div>
+        <div className="loading"><h1>Louai Soufi</h1><p>The 3D city cannot run in this browser. Everything is also on the main page.</p><Link className="btn" href="/">Go to the main page</Link></div>
       )}
 
       {phase === "welcome" && (

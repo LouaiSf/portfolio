@@ -1,6 +1,8 @@
 export interface Project {
   title: string;
   description: string;
+  /** Two or three lines for the main page. Keep them all about the same length. */
+  short: string;
   longDescription?: string;
   tags: string[];
   /** File name in /public/projects (jpg) and /public/city/p (webp). */
@@ -12,6 +14,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Radiolo-Json",
+    short: "Reads French radiology reports and extracts every finding, linked to RadLex and ICD 10 codes. It got 94.5% of findings fully correct, ahead of GPT 6 and Gemini Helium.",
     description:
       "A fine tuned Qwen 3.5 9B that reads French radiology reports and extracts every finding, linked to RadLex and ICD 10 codes, with a web app where doctors validate each record.",
     longDescription:
@@ -21,6 +24,7 @@ export const projects: Project[] = [
   },
   {
     title: "Clinker Vision",
+    short: "Fault detection for a cement plant elevator, built at Holcim. It follows each steel bucket on live cameras and raises an alert only when the evidence holds.",
     description:
       "Fault detection for a cement plant elevator, built during my internship at Holcim. It follows each steel bucket on live cameras and raises an alert only when the evidence holds.",
     tags: ["Go", "Python", "gRPC", "ONNX", "OpenCV", "Docker"],
@@ -30,6 +34,7 @@ export const projects: Project[] = [
   },
   {
     title: "FootLink",
+    short: "A mobile app for football players. They organize matches and discover new players based on skill, all from their phone.",
     description:
       "Flutter based mobile platform enabling match organization and skill based player discovery.",
     tags: ["Flutter", "Firebase"],
@@ -39,6 +44,7 @@ export const projects: Project[] = [
   },
   {
     title: "StreetWatch",
+    short: "Citizens photograph road damage and the app classifies it on the device. Reports appear on a public map, and administrators manage the repairs.",
     description:
       "Citizens report road damage from a Flutter app that classifies the photo on the device. Everyone can follow the reports on a public map, and administrators manage the repairs.",
     tags: ["Flutter", "CNN", "FastAPI", "PostgreSQL", "React"],
@@ -47,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     title: "AI Ecommerce Platform",
+    short: "A cash on delivery shop for Algeria that I built alone. AI drafts listings, answers chats and captures orders.",
     description:
       "A cash on delivery shop for Algeria that I built alone. AI drafts listings, answers chats and captures orders, and the operator chooses how much it does by itself.",
     tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker"],
@@ -55,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     title: "VOYA",
+    short: "A travel app built during my internship at Data Intuition, with hotels, gifts and online payments.",
     description:
       "The Flutter app of a travel platform, built during my internship at Data Intuition, with hotels, memberships, gifts and online payments.",
     tags: ["Flutter", "BLoC", "Supabase", "Tap Payments"],
@@ -63,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     title: "FPL Predictor",
+    short: "Predicts player points from ten seasons of data. Its teams beat a five match average in 29 of 33 gameweeks.",
     description:
       "Predicts player points from ten seasons of data. Its teams beat a five match average in 29 of 33 gameweeks.",
     tags: ["Python", "LightGBM"],
@@ -72,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     title: "SomaTrack",
+    short: "You describe your habits in the app, and it estimates your risk of developing pain related to studying.",
     description:
       "Estimates the risk of study related pain from a description of your habits.",
     tags: ["FastAPI", "React"],
@@ -81,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     title: "Federated Face Recognition",
+    short: "Face recognition trained across many devices. Photos never leave the device, only model weights do.",
     description:
       "Face recognition models trained across client devices using federated learning. No raw image ever leaves the device.",
     longDescription:
@@ -98,6 +109,7 @@ export const projects: Project[] = [
   },
   {
     title: "MediConnect",
+    short: "Patients book their medical appointments online, then meet the doctor in a video consultation.",
     description:
       "Medical appointments with video consultations.",
     tags: ["Next.js", "Supabase", "Prisma", "Twilio"],
@@ -108,6 +120,7 @@ export const projects: Project[] = [
 
   {
     title: "Speech Emotion Recognition",
+    short: "Recognizes six emotions from a person's voice, with 77.9% accuracy on speakers it never heard before.",
     image: "speech_emotion_recognition",
     description:
       "Recognizes six emotions from voice, with 77.9% accuracy on speakers it never heard.",
@@ -117,6 +130,7 @@ export const projects: Project[] = [
   },
   {
     title: "AI File Renamer",
+    short: "A Windows app that renames files based on their content, using a local or cloud model, with full undo.",
     image: "ai_file_renamer",
     description:
       "A Windows app that renames files from their content, with a local or cloud model and full undo.",
@@ -126,6 +140,7 @@ export const projects: Project[] = [
   },
   {
     title: "GoGet",
+    short: "Connects workers in Oran with verified companies for short paid missions. I work mainly on the Flutter app.",
     image: "goget",
     description:
       "A platform for short paid missions in Oran, connecting workers with verified companies. I work mainly on the Flutter app, built with a team.",
@@ -133,15 +148,15 @@ export const projects: Project[] = [
   },
   {
     title: "Radio Signal Classification",
+    short: "Recognizes 11 types of radio modulation, with 93.4% accuracy on clear signals and 63.5% across all noise levels.",
     image: "radio_signal_illustration",
     description:
       "Deep learning that recognizes 11 types of radio modulation. Our best model reaches 63.5% across all noise levels, against 54.4% for the baseline, and 93.4% on clear signals.",
     tags: ["PyTorch", "CNN", "LSTM", "Transformer"],
-    link: "https://github.com/mohameddddt/amc-wireless-communication",
-    linkLabel: "GitHub",
   },
   {
     title: "Job Matcher AI",
+    short: "Matches people with jobs through optimization, using A*, genetic algorithms and constraint satisfaction.",
     image: "job_matcher_ai",
     description:
       "Optimization based matching system using A*, Genetic Algorithms, and Constraint Satisfaction.",
@@ -151,6 +166,7 @@ export const projects: Project[] = [
   },
   {
     title: "PC Controller",
+    short: "Turns your phone into a trackpad and keyboard for your Windows PC, connected over your own WiFi.",
     image: "pc_controller",
     description:
       "Turns a phone into a trackpad and keyboard for a Windows PC over WiFi.",

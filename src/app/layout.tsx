@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Louai Soufi, AI engineer",
-  description: "Explore a small 3D city built from the work of Louai Soufi: AI systems, apps, internships and datathon wins.",
+  description: "Projects, internships and datathon wins of Louai Soufi, AI engineer and full stack developer. Also explorable as a small 3D city.",
 };
 export const viewport: Viewport = { themeColor: "#ffd3a0" };
 
