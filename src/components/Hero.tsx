@@ -365,7 +365,7 @@ export default function Hero() {
           {/* Photo container */}
           <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-primary/20 bg-surface/60">
             <Image
-              src="/me.png"
+              src="/louai.jpg"
               alt="Louai Soufi"
               fill
               sizes="(max-width: 768px) 192px, 256px"
