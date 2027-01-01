@@ -9,6 +9,20 @@ import {
   useSpring,
 } from "framer-motion";
 
+const EMAIL = "louai.nasrellah.soufi@ensia.edu.dz";
+// Public form key (web3forms.com). Without it, the form opens the visitor's email app.
+const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+type Status = "idle" | "sending" | "sent" | "mailapp" | "error";
+
+const BUTTON_TEXT: Record<Status, string> = {
+  idle: "Send Message",
+  sending: "Sending…",
+  sent: "Message sent ✓",
+  mailapp: "Send Message",
+  error: "Try again",
+};
+
 function MagneticButton({
   children,
   type = "button",
@@ -60,7 +74,7 @@ export default function Contact() {
     email: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -69,16 +83,43 @@ export default function Contact() {
 
   const bgY = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Open the user's mail client with the message pre-composed.
-    const subject = `Portfolio contact from ${formState.name || "someone"}`;
-    const body = `${formState.message}\n\n${formState.name}\n${formState.email}`;
-    window.location.href = `mailto:louai.nasrellah.soufi@ensia.edu.dz?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+    if (status === "sending") return;
+    const subject = `Portfolio contact from ${formState.name}`;
+
+    if (!FORM_KEY) {
+      const body = `${formState.message}\n\n${formState.name}\n${formState.email}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      setStatus("mailapp");
+      return;
+    }
+
+    const botcheck = new FormData(e.currentTarget).get("botcheck") === "on";
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: FORM_KEY,
+          subject,
+          botcheck,
+          ...formState,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message);
+      setStatus("sent");
+      setFormState({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -253,6 +294,14 @@ export default function Contact() {
             viewport={{ margin: "-50px" }}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Hidden field that only bots fill in */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                aria-hidden="true"
+              />
               <div>
                 <label className="text-xs text-muted uppercase tracking-widest mb-2 block">
                   Name
@@ -309,9 +358,25 @@ export default function Contact() {
                 className="group relative w-full py-4 rounded-xl bg-primary/10 border border-primary/30 text-primary font-medium text-sm hover:bg-primary/20 hover:border-primary/50 transition-all duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.2)] overflow-hidden"
               >
                 <span className="relative z-10">
-                  {submitted ? "Opening your email… ✓" : "Send Message"}
+                  {BUTTON_TEXT[status]}
                 </span>
               </MagneticButton>
+              <p role="status" className="text-sm text-muted">
+                {status === "sent" && "Thank you, I will reply by email."}
+                {status === "mailapp" && (
+                  <>
+                    Your email app should open with the message ready. If nothing
+                    opened, write to me at{" "}
+                    <span className="text-primary select-all">{EMAIL}</span>
+                  </>
+                )}
+                {status === "error" && (
+                  <>
+                    The message was not sent. Please try again, or write to me at{" "}
+                    <span className="text-primary select-all">{EMAIL}</span>
+                  </>
+                )}
+              </p>
             </form>
           </motion.div>
         </div>
