@@ -18,8 +18,8 @@ export default function Footer() {
           </motion.div>
 
           {/* Links */}
-          <div className="flex items-center gap-6">
-            {["About", "Skills", "Projects", "Contact"].map((item) => (
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            {["About", "Skills", "Experience", "Projects", "Awards", "Contact"].map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}

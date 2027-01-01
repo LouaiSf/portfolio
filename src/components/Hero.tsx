@@ -134,7 +134,7 @@ function MagneticButton({
 
 const TYPEWRITER_PHRASES = [
   "AI Engineer",
-  "Full-Stack Developer",
+  "Full Stack Developer",
   "ML Enthusiast",
   "Problem Solver",
 ];
@@ -274,19 +274,6 @@ export default function Hero() {
       >
         {/* Left — text */}
         <div className="flex-1 text-center md:text-left">
-          {/* Pre-title */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-mono text-primary/80 tracking-wider uppercase">
-              Available for opportunities
-            </span>
-          </motion.div>
-
           {/* Main heading */}
           <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4 glow-text leading-tight">
             {name.split("").map((char, i) => (
@@ -305,7 +292,7 @@ export default function Hero() {
             className="mt-6 text-sm md:text-base text-muted/70 max-w-2xl leading-relaxed"
           >
             Building intelligent systems from machine learning models to scalable
-            full-stack applications.
+            full stack applications.
           </motion.p>
 
           {/* CTA */}
@@ -355,9 +342,9 @@ export default function Hero() {
             transition={{ delay: 3.5, duration: 1 }}
             className="mt-16 flex items-center justify-center md:justify-start gap-12"
           >
-            <CounterStat value="6+" label="Projects" />
+            <CounterStat value="17" label="Projects" />
             <div className="w-px h-8 bg-primary/20" />
-            <CounterStat value="10+" label="Technologies" />
+            <CounterStat value="25+" label="Technologies" />
             <div className="w-px h-8 bg-primary/20" />
             <CounterStat value="3+" label="Years Learning" />
           </motion.div>
@@ -386,14 +373,6 @@ export default function Hero() {
               priority
             />
           </div>
-          {/* Small floating badge */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-2 -right-2 px-3 py-1.5 rounded-full bg-surface border border-primary/20 text-xs font-mono text-primary shadow-lg shadow-primary/10"
-          >
-            ⚡ Open to work
-          </motion.div>
         </motion.div>
       </motion.div>
 

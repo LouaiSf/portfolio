@@ -14,7 +14,8 @@ interface Project {
   title: string;
   shortTitle: string;
   description: string;
-  longDescription: string;
+  /** Shown in the modal; falls back to the description. */
+  longDescription?: string;
   tags: string[];
   gradient: string;
   /** Optional screenshot in /public (e.g. "/projects/streetwatch.png"). Falls back to a branded monogram header when absent. */
@@ -43,100 +44,164 @@ const projects: Project[] = [
     gradient: "from-sky-500/20 to-indigo-500/20",
   },
   {
+    id: 8,
+    title: "Clinker Vision",
+    shortTitle: "Clinker Vision",
+    description:
+      "Fault detection for a cement plant elevator, built during my internship at Holcim. It follows each steel bucket on live cameras and raises an alert only when the evidence holds.",
+    tags: ["Go", "Python", "gRPC", "ONNX", "OpenCV", "Docker"],
+    gradient: "from-orange-500/20 to-red-500/20",
+    link: "https://github.com/RedhaIWNL/clinker-vision",
+    linkLabel: "View on GitHub",
+  },
+  {
+    id: 9,
+    title: "GoGet",
+    shortTitle: "GoGet",
+    description:
+      "A platform for short paid missions in Oran, connecting workers with verified companies. I work mainly on the Flutter app, built with a team.",
+    tags: ["Flutter", "BLoC", "Laravel", "Next.js", "Firebase"],
+    gradient: "from-teal-500/20 to-cyan-500/20",
+    linkLabel: "Private repository",
+  },
+  {
+    id: 10,
+    title: "AI Ecommerce Platform",
+    shortTitle: "AI Ecommerce Platform",
+    description:
+      "A cash on delivery shop for Algeria that I built alone. AI drafts listings, answers chats and captures orders, and the operator chooses how much it does by itself.",
+    tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker"],
+    gradient: "from-emerald-500/20 to-teal-500/20",
+    linkLabel: "Private repository",
+  },
+  {
     id: 5,
-    title: "StreetWatch — Citizen Road-Damage Reporting",
+    title: "StreetWatch: AI Powered Road Damage Reporter",
     shortTitle: "StreetWatch",
     description:
-      "Offline-first mobile app where citizens report road damage, with an on-device CNN that classifies the damage type from a photo.",
-    longDescription:
-      "A two-part platform for road infrastructure. The Flutter mobile app lets citizens sign in with Google, explore an interactive map of nearby damage reports filterable by type, browse a community feed where they can upvote and filter reports, and capture new reports with the camera. The core feature is fully on-device image classification with TensorFlow Lite: a captured photo is split into 112×112 patches, each patch is classified, and the report's damage type (pothole, alligator crack, transversal crack, …) is decided by aggregating the patch predictions. A dedicated 'background' class trained into the model gates out irrelevant photos, so random captures are rejected before a report is created. The app is offline-first — inference runs locally, reports are cached in a local Hive database, and captures made without connectivity sit in an offline queue that syncs to Supabase automatically once a connection returns. Gamification (leaderboard and badges) rewards active reporters. A companion web dashboard for authorities (Next.js / React) provides analytics over incoming reports and lets officials triage and mark reports as fixed.",
-    tags: [
-      "Flutter",
-      "TensorFlow Lite",
-      "Supabase",
-      "Hive",
-      "Docker",
-      "Next.js",
-    ],
+      "Citizens report road damage from a Flutter app that classifies the photo on the device. Everyone can follow the reports on a public map, and administrators manage the repairs.",
+    tags: ["Flutter", "CNN", "FastAPI", "PostgreSQL", "React"],
     gradient: "from-amber-500/20 to-orange-500/20",
     image: "/streetwatch_bg.png",
     linkLabel: "Link coming soon",
   },
   {
+    id: 11,
+    title: "VOYA",
+    shortTitle: "VOYA",
+    description:
+      "The Flutter app of a travel platform, built during my internship at Data Intuition, with hotels, memberships, gifts and online payments.",
+    tags: ["Flutter", "BLoC", "Supabase", "Tap Payments"],
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    linkLabel: "Private repository",
+  },
+  {
+    id: 12,
+    title: "Radio Signal Classification",
+    shortTitle: "Radio Signal Classification",
+    description:
+      "Deep learning that recognizes 11 types of radio modulation. Our best model reaches 63.5% across all noise levels, against 54.4% for the baseline, and 93.4% on clear signals.",
+    tags: ["PyTorch", "CNN", "LSTM", "Transformer"],
+    gradient: "from-violet-500/20 to-fuchsia-500/20",
+    link: "https://github.com/mohameddddt/amc-wireless-communication",
+    linkLabel: "View on GitHub",
+  },
+  {
     id: 6,
-    title: "Privacy-Preserving Face Recognition via Federated Learning",
+    title: "Privacy Preserving Face Recognition (Federated Learning)",
     shortTitle: "Federated Face Recognition",
     description:
-      "Face-recognition models trained across client devices using federated learning — no raw image ever leaves the device.",
+      "Face recognition models trained across client devices using federated learning. No raw image ever leaves the device.",
     longDescription:
-      "A privacy-preserving face-recognition system trained with federated learning, so no single face image is ever sent to a central server. Training starts from a model pretrained on public celebrity faces. Each round, every client device fine-tunes the shared baseline locally using only its own positive-class images, then sends just the updated weights (never the images) to the central server. The server applies spread-out regularization to keep identity embeddings well separated, averages the client updates into a new global model, and redistributes it to the clients. This loop repeats for several iterations, progressively improving recognition while keeping all biometric data on-device.",
+      "A privacy preserving face recognition system trained with federated learning, so no single face image is ever sent to a central server. Training starts from a model pretrained on public celebrity faces. Each round, every client device fine tunes the shared baseline locally using only its own positive class images, then sends just the updated weights (never the images) to the central server. The server applies spread out regularization to keep identity embeddings well separated, averages the client updates into a new global model, and redistributes it to the clients. This loop repeats for several iterations, progressively improving recognition while keeping all biometric data on the device.",
     tags: [
       "PyTorch",
       "Federated Learning",
-      "Privacy-Preserving ML",
+      "Privacy Preserving ML",
       "Face Recognition",
       "Computer Vision",
     ],
     gradient: "from-cyan-500/20 to-blue-500/20",
     image: "/face_recognition.jpg",
-    linkLabel: "View in Github",
+    linkLabel: "View on GitHub",
     link: "https://github.com/akrambel2115/Privacy-Preserving-Face-Recognition-using-Federated-Learning",
   },
+];
+
+interface SmallProject {
+  title: string;
+  description: string;
+  tags: string[];
+  link?: string;
+  linkLabel?: string;
+}
+
+const moreProjects: SmallProject[] = [
   {
-    id: 1,
-    title: "Fantasy Premier League Points Prediction System",
-    shortTitle: "FPL Predictor",
+    title: "FPL Predictor",
     description:
-      "End-to-end ML pipeline predicting player performance using structured historical data and model evaluation.",
-    longDescription:
-      "A comprehensive machine learning system that predicts Fantasy Premier League player points using historical performance data. Features include automated data collection, feature engineering pipelines, multiple model comparison (Random Forest, XGBoost, Neural Networks), and a systematic evaluation framework with cross-validation and hyperparameter tuning.",
-    tags: ["Python", "Scikit-learn", "Pandas", "ML Pipeline", "Feature Engineering"],
-    gradient: "from-indigo-500/20 to-purple-500/20",
+      "Predicts player points from ten seasons of data. Its teams beat a five match average in 29 of 33 gameweeks.",
+    tags: ["Python", "LightGBM"],
     link: "https://github.com/LouaiSf/Fantasy-premier-league-points-prediction",
-    linkLabel: "View on GitHub",
-    image: "/fpl.jpg",
+    linkLabel: "GitHub",
   },
   {
-    id: 2,
-    title: "AI-Powered Job Matching System",
-    shortTitle: "Job Matcher AI",
+    title: "AI File Renamer",
     description:
-      "Optimization-based matching system using A*, Genetic Algorithms, and Constraint Satisfaction.",
-    longDescription:
-      "An intelligent job matching platform that leverages classical AI algorithms to optimally pair candidates with job opportunities. Implements A* search for optimal path finding in skill-matching graphs, Genetic Algorithms for multi-objective optimization of match quality, and CSP solvers for constraint satisfaction across multiple hiring criteria.",
-    tags: ["Python", "A*", "Genetic Algorithms", "CSP", "Optimization"],
-    gradient: "from-violet-500/20 to-fuchsia-500/20",
-    link: "https://github.com/HassaneAitAhmed/Job-Matching-AI-Platform",
-    linkLabel: "View on GitHub",
-    image: "/job_matching.jpg",
+      "A Windows app that renames files from their content, with a local or cloud model and full undo.",
+    tags: ["Python", "Ollama"],
+    link: "https://github.com/LouaiSf/AI-File-Renamer",
+    linkLabel: "GitHub",
   },
   {
-    id: 3,
-    title: "FootLink — Amateur Football App",
-    shortTitle: "FootLink",
+    title: "Speech Emotion Recognition",
     description:
-      "Flutter-based mobile platform enabling match organization and skill-based player discovery.",
-    longDescription:
-      "A mobile application built with Flutter and Firebase that connects amateur football players. Key features include real-time match scheduling, player profiles, skill-based matchmaking, team formation tools, and a social feed for local football communities. Uses Firebase for real-time data sync and authentication.",
-    tags: ["Flutter", "Firebase", "Dart", "Mobile", "Real-time"],
-    gradient: "from-emerald-500/20 to-teal-500/20",
-    link: "https://footlink-ochre.vercel.app/",
-    linkLabel: "View Live",
-    image: "/footlink_bg.png",
+      "Recognizes six emotions from voice, with 77.9% accuracy on speakers it never heard.",
+    tags: ["Python", "WavLM"],
+    link: "https://emotion-speach-recognition.netlify.app",
+    linkLabel: "Live demo",
   },
   {
-    id: 4,
-    title: "Online Appointment Management Platform",
-    shortTitle: "Appointment System",
+    title: "SomaTrack",
     description:
-      "Full-stack system with React/Next.js frontend and Express backend supporting real-time scheduling.",
-    longDescription:
-      "A production-ready appointment management platform featuring a responsive React/Next.js frontend with an Express.js backend. Includes real-time availability checking, automated scheduling, email notifications, role-based access control, and a dashboard with analytics. Built with modern full-stack practices including REST APIs and Supabase for database and auth.",
-    tags: ["React", "Next.js", "Express", "Node.js", "Supabase"],
-    gradient: "from-blue-500/20 to-cyan-500/20",
+      "Estimates the risk of study related pain from a description of your habits.",
+    tags: ["FastAPI", "React"],
+    link: "https://github.com/mohameddddt/SomaTrack-Predicting-Study-Related-Physical-Ailments",
+    linkLabel: "GitHub",
+  },
+  {
+    title: "PC Controller",
+    description:
+      "Turns a phone into a trackpad and keyboard for a Windows PC over WiFi.",
+    tags: ["Python", "JavaScript"],
+  },
+  {
+    title: "BookIT",
+    description: "A platform to rent and reserve homes and cars.",
+    tags: ["PHP", "MySQL"],
+  },
+  {
+    title: "MediConnect",
+    description: "Medical appointments with video consultations.",
+    tags: ["Next.js", "Supabase", "Prisma", "Twilio"],
     link: "https://medi-connect-amber.vercel.app/home",
-    linkLabel: "View Live",
-    image: "/mediconnect.png",
+    linkLabel: "View live",
+  },
+  {
+    title: "FootLink",
+    description:
+      "Flutter based mobile platform enabling match organization and skill based player discovery.",
+    tags: ["Flutter", "Firebase"],
+    link: "https://footlink-ochre.vercel.app/",
+    linkLabel: "View live",
+  },
+  {
+    title: "Job Matcher AI",
+    description:
+      "Optimization based matching system using A*, Genetic Algorithms, and Constraint Satisfaction.",
+    tags: ["Python", "A*", "CSP"],
+    link: "https://github.com/HassaneAitAhmed/Job-Matching-AI-Platform",
+    linkLabel: "GitHub",
   },
 ];
 
@@ -297,7 +362,7 @@ function ProjectModal({
             transition={{ delay: 0.3 }}
             className="text-muted leading-relaxed mb-6"
           >
-            {project.longDescription}
+            {project.longDescription ?? project.description}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -386,7 +451,7 @@ export default function Projects() {
           className="mb-16"
         >
           <span className="text-xs font-mono text-primary/60 tracking-widest uppercase">
-            03 — Projects
+            04 / Projects
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-2 tracking-tight">
             Featured{" "}
@@ -396,7 +461,7 @@ export default function Projects() {
           </h2>
           <p className="text-muted mt-4 max-w-xl">
             A selection of projects showcasing my expertise in AI, optimization,
-            and full-stack development.
+            and full stack development.
           </p>
         </motion.div>
 
@@ -418,6 +483,51 @@ export default function Projects() {
                 project={project}
                 onOpen={() => setSelectedProject(project)}
               />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* More projects */}
+        <h3 className="text-2xl md:text-3xl font-bold tracking-tight mt-24 mb-8">
+          More projects
+        </h3>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {moreProjects.map((project, i) => (
+            <motion.div
+              key={project.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
+              viewport={{ once: true, margin: "-50px" }}
+              className="flex flex-col p-6 rounded-2xl border border-primary/10 bg-surface/40 hover:border-primary/25 hover:bg-surface/80 transition-colors duration-300"
+            >
+              <h4 className="text-base font-semibold text-foreground mb-2">
+                {project.title}
+              </h4>
+              <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary/70 border border-primary/10"
+                  >
+                    {tag}
+                  </span>
+                ))}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title}: ${project.linkLabel}`}
+                    className="ml-auto text-sm font-medium text-primary hover:underline"
+                  >
+                    {project.linkLabel} →
+                  </a>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>

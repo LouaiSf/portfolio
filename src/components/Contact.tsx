@@ -73,7 +73,7 @@ export default function Contact() {
     e.preventDefault();
     // Open the user's mail client with the message pre-composed.
     const subject = `Portfolio contact from ${formState.name || "someone"}`;
-    const body = `${formState.message}\n\n— ${formState.name}\n${formState.email}`;
+    const body = `${formState.message}\n\n${formState.name}\n${formState.email}`;
     window.location.href = `mailto:louai.nasrellah.soufi@ensia.edu.dz?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
@@ -101,7 +101,7 @@ export default function Contact() {
           className="mb-16"
         >
           <span className="text-xs font-mono text-primary/60 tracking-widest uppercase">
-            04 — Contact
+            06 / Contact
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-2 tracking-tight">
             Let&apos;s{" "}

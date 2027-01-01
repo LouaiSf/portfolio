@@ -19,39 +19,77 @@ const skillCategories: SkillCategory[] = [
   {
     title: "Programming",
     icon: "⟨/⟩",
-    skills: ["Python", "C++", "JavaScript", "TypeScript", "PHP", "Bash"],
-  },
-  {
-    title: "Machine Learning",
-    icon: "⊛",
     skills: [
-      "PyTorch",
-      "TensorFlow Lite",
-      "Scikit-learn",
-      "Pandas",
-      "NumPy",
-      "Computer Vision",
+      "Python",
+      "C++",
+      "Dart",
+      "TypeScript",
+      "JavaScript",
+      "Go",
+      "SQL",
+      "PHP",
+      "Bash",
     ],
   },
   {
-    title: "Web",
+    title: "AI and ML",
+    icon: "⊛",
+    skills: [
+      "PyTorch",
+      "Hugging Face",
+      "LoRA fine tuning",
+      "Computer Vision",
+      "NLP",
+      "Scikit Learn",
+      "LightGBM",
+      "OpenCV",
+      "ONNX",
+    ],
+  },
+  {
+    title: "Web and backend",
     icon: "◈",
-    skills: ["React", "Next.js", "Node.js", "Express"],
+    skills: [
+      "FastAPI",
+      "Node.js",
+      "NestJS",
+      "Express",
+      "React",
+      "Next.js",
+      "gRPC",
+    ],
   },
   {
     title: "Mobile",
     icon: "◻",
-    skills: ["Flutter", "Dart", "Hive", "On-Device ML"],
+    skills: [
+      "Flutter",
+      "BLoC",
+      "Firebase",
+      "On Device ML",
+    ],
   },
   {
-    title: "Data & Backend",
+    title: "Data",
     icon: "⊞",
-    skills: ["Supabase", "Firebase", "MySQL", "Oracle SQL"],
+    skills: [
+      "PostgreSQL",
+      "PostGIS",
+      "MySQL",
+      "Supabase",
+      "Redis",
+      "Oracle SQL",
+    ],
   },
   {
     title: "Tools",
     icon: "⚙",
-    skills: ["Git", "Docker", "Linux", "Jupyter"],
+    skills: [
+      "Docker",
+      "Git",
+      "Linux",
+      "Jupyter",
+    ],
   },
 ];
 
@@ -169,7 +207,7 @@ export default function Skills() {
           className="mb-16"
         >
           <span className="text-xs font-mono text-primary/60 tracking-widest uppercase">
-            02 — Skills
+            02 / Skills
           </span>
           <h2 className="text-4xl md:text-5xl font-bold mt-2 tracking-tight">
             My{" "}
@@ -178,7 +216,7 @@ export default function Skills() {
             </span>
           </h2>
           <p className="text-muted mt-4 max-w-xl">
-            A diverse toolkit spanning AI/ML, full-stack development, and modern
+            A diverse toolkit spanning AI/ML, full stack development, and modern
             DevOps practices.
           </p>
         </motion.div>

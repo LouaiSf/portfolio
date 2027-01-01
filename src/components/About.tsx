@@ -45,7 +45,7 @@ export default function About() {
               {/* Section heading — part of the sticky left */}
               <div className="mb-8">
                 <span className="text-xs font-mono text-primary/60 tracking-widest uppercase">
-                  01 — About
+                  01 / About
                 </span>
                 <h2 className="text-4xl md:text-5xl font-bold mt-2 tracking-tight">
                   Who I{" "}
@@ -140,10 +140,10 @@ export default function About() {
               viewport={{ once: true, margin: "-80px" }}
             >
               <p className="text-base text-muted leading-relaxed mb-12">
-                I build complete systems — from data pipelines and optimization
+                I build complete systems, from data pipelines and optimization
                 algorithms to{" "}
                 <span className="text-primary/80">
-                  production-ready applications
+                  production ready applications
                 </span>
                 .
               </p>
@@ -160,7 +160,7 @@ export default function About() {
               {[
                 { label: "Location", value: "Algiers, Algeria" },
                 { label: "University", value: "ENSIA" },
-                { label: "Focus", value: "AI & Full-Stack" },
+                { label: "Focus", value: "AI & Full Stack" },
                 { label: "Year", value: "4th Year" },
               ].map((item) => (
                 <motion.div

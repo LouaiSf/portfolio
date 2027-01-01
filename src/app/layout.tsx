@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Louai Soufi — AI Engineer & Full-Stack Developer",
+  title: "Louai Soufi | AI Engineer & Full Stack Developer",
   description:
-    "Building intelligent systems from machine learning models to scalable full-stack applications.",
+    "Building intelligent systems from machine learning models to scalable full stack applications.",
 };
 
 export default function RootLayout({
