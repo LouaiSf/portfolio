@@ -42,6 +42,7 @@ const projects: Project[] = [
       "Fine tuned Qwen 3.5 9B with LoRA to read French radiology reports and extract every finding with its status, side, site, and measurements, linked to RadLex and ICD 10 codes. Reached 94.5% fully correct findings on 125 validated test reports, outperforming GPT 6 and Gemini Helium. Built with a team of five a bilingual FastAPI and React app where doctors review, correct, and validate each record.",
     tags: ["PyTorch", "LoRA", "Qwen", "NLP", "FastAPI", "React"],
     gradient: "from-sky-500/20 to-indigo-500/20",
+    image: "/projects/radiolo_json.jpg",
   },
   {
     id: 8,
@@ -51,28 +52,21 @@ const projects: Project[] = [
       "Fault detection for a cement plant elevator, built during my internship at Holcim. It follows each steel bucket on live cameras and raises an alert only when the evidence holds.",
     tags: ["Go", "Python", "gRPC", "ONNX", "OpenCV", "Docker"],
     gradient: "from-orange-500/20 to-red-500/20",
+    image: "/projects/clinker_vision.jpg",
     link: "https://github.com/RedhaIWNL/clinker-vision",
     linkLabel: "View on GitHub",
   },
   {
-    id: 9,
-    title: "GoGet",
-    shortTitle: "GoGet",
+    id: 3,
+    title: "FootLink: Amateur Football App",
+    shortTitle: "FootLink",
     description:
-      "A platform for short paid missions in Oran, connecting workers with verified companies. I work mainly on the Flutter app, built with a team.",
-    tags: ["Flutter", "BLoC", "Laravel", "Next.js", "Firebase"],
-    gradient: "from-teal-500/20 to-cyan-500/20",
-    linkLabel: "Private repository",
-  },
-  {
-    id: 10,
-    title: "AI Ecommerce Platform",
-    shortTitle: "AI Ecommerce Platform",
-    description:
-      "A cash on delivery shop for Algeria that I built alone. AI drafts listings, answers chats and captures orders, and the operator chooses how much it does by itself.",
-    tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker"],
+      "Flutter based mobile platform enabling match organization and skill based player discovery.",
+    tags: ["Flutter", "Firebase"],
     gradient: "from-emerald-500/20 to-teal-500/20",
-    linkLabel: "Private repository",
+    image: "/projects/footlink.jpg",
+    link: "https://footlink-ochre.vercel.app/",
+    linkLabel: "View live",
   },
   {
     id: 5,
@@ -82,8 +76,19 @@ const projects: Project[] = [
       "Citizens report road damage from a Flutter app that classifies the photo on the device. Everyone can follow the reports on a public map, and administrators manage the repairs.",
     tags: ["Flutter", "CNN", "FastAPI", "PostgreSQL", "React"],
     gradient: "from-amber-500/20 to-orange-500/20",
-    image: "/streetwatch_bg.png",
+    image: "/projects/streetwatch.jpg",
     linkLabel: "Link coming soon",
+  },
+  {
+    id: 10,
+    title: "AI Ecommerce Platform",
+    shortTitle: "AI Ecommerce Platform",
+    description:
+      "A cash on delivery shop for Algeria that I built alone. AI drafts listings, answers chats and captures orders, and the operator chooses how much it does by itself.",
+    tags: ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker"],
+    gradient: "from-emerald-500/20 to-teal-500/20",
+    image: "/projects/ai_ecommerce_platform.jpg",
+    linkLabel: "Private repository",
   },
   {
     id: 11,
@@ -93,6 +98,7 @@ const projects: Project[] = [
       "The Flutter app of a travel platform, built during my internship at Data Intuition, with hotels, memberships, gifts and online payments.",
     tags: ["Flutter", "BLoC", "Supabase", "Tap Payments"],
     gradient: "from-blue-500/20 to-cyan-500/20",
+    image: "/projects/voya.jpg",
     linkLabel: "Private repository",
   },
   {
@@ -103,8 +109,20 @@ const projects: Project[] = [
       "Deep learning that recognizes 11 types of radio modulation. Our best model reaches 63.5% across all noise levels, against 54.4% for the baseline, and 93.4% on clear signals.",
     tags: ["PyTorch", "CNN", "LSTM", "Transformer"],
     gradient: "from-violet-500/20 to-fuchsia-500/20",
+    image: "/projects/radio_signal_classification.jpg",
     link: "https://github.com/mohameddddt/amc-wireless-communication",
     linkLabel: "View on GitHub",
+  },
+  {
+    id: 9,
+    title: "GoGet",
+    shortTitle: "GoGet",
+    description:
+      "A platform for short paid missions in Oran, connecting workers with verified companies. I work mainly on the Flutter app, built with a team.",
+    tags: ["Flutter", "BLoC", "Laravel", "Next.js", "Firebase"],
+    gradient: "from-teal-500/20 to-cyan-500/20",
+    image: "/projects/goget.jpg",
+    linkLabel: "Private repository",
   },
   {
     id: 6,
@@ -122,14 +140,27 @@ const projects: Project[] = [
       "Computer Vision",
     ],
     gradient: "from-cyan-500/20 to-blue-500/20",
-    image: "/face_recognition.jpg",
+    image: "/projects/federated_face_recognition.jpg",
     linkLabel: "View on GitHub",
     link: "https://github.com/akrambel2115/Privacy-Preserving-Face-Recognition-using-Federated-Learning",
+  },
+  {
+    id: 4,
+    title: "MediConnect",
+    shortTitle: "MediConnect",
+    description:
+      "Medical appointments with video consultations.",
+    tags: ["Next.js", "Supabase", "Prisma", "Twilio"],
+    gradient: "from-blue-500/20 to-cyan-500/20",
+    image: "/projects/mediconnect.jpg",
+    link: "https://medi-connect-amber.vercel.app/home",
+    linkLabel: "View live",
   },
 ];
 
 interface SmallProject {
   title: string;
+  image: string;
   description: string;
   tags: string[];
   link?: string;
@@ -138,23 +169,8 @@ interface SmallProject {
 
 const moreProjects: SmallProject[] = [
   {
-    title: "FPL Predictor",
-    description:
-      "Predicts player points from ten seasons of data. Its teams beat a five match average in 29 of 33 gameweeks.",
-    tags: ["Python", "LightGBM"],
-    link: "https://github.com/LouaiSf/Fantasy-premier-league-points-prediction",
-    linkLabel: "GitHub",
-  },
-  {
-    title: "AI File Renamer",
-    description:
-      "A Windows app that renames files from their content, with a local or cloud model and full undo.",
-    tags: ["Python", "Ollama"],
-    link: "https://github.com/LouaiSf/AI-File-Renamer",
-    linkLabel: "GitHub",
-  },
-  {
     title: "Speech Emotion Recognition",
+    image: "/projects/speech_emotion_recognition.jpg",
     description:
       "Recognizes six emotions from voice, with 77.9% accuracy on speakers it never heard.",
     tags: ["Python", "WavLM"],
@@ -162,7 +178,26 @@ const moreProjects: SmallProject[] = [
     linkLabel: "Live demo",
   },
   {
+    title: "AI File Renamer",
+    image: "/projects/ai_file_renamer.jpg",
+    description:
+      "A Windows app that renames files from their content, with a local or cloud model and full undo.",
+    tags: ["Python", "Ollama"],
+    link: "https://github.com/LouaiSf/AI-File-Renamer",
+    linkLabel: "GitHub",
+  },
+  {
+    title: "FPL Predictor",
+    image: "/projects/fpl_predictor.jpg",
+    description:
+      "Predicts player points from ten seasons of data. Its teams beat a five match average in 29 of 33 gameweeks.",
+    tags: ["Python", "LightGBM"],
+    link: "https://github.com/LouaiSf/Fantasy-premier-league-points-prediction",
+    linkLabel: "GitHub",
+  },
+  {
     title: "SomaTrack",
+    image: "/projects/somatrack.jpg",
     description:
       "Estimates the risk of study related pain from a description of your habits.",
     tags: ["FastAPI", "React"],
@@ -170,38 +205,26 @@ const moreProjects: SmallProject[] = [
     linkLabel: "GitHub",
   },
   {
+    title: "Job Matcher AI",
+    image: "/projects/job_matcher_ai.jpg",
+    description:
+      "Optimization based matching system using A*, Genetic Algorithms, and Constraint Satisfaction.",
+    tags: ["Python", "A*", "CSP"],
+    link: "https://github.com/HassaneAitAhmed/Job-Matching-AI-Platform",
+    linkLabel: "GitHub",
+  },
+  {
     title: "PC Controller",
+    image: "/projects/pc_controller.jpg",
     description:
       "Turns a phone into a trackpad and keyboard for a Windows PC over WiFi.",
     tags: ["Python", "JavaScript"],
   },
   {
     title: "BookIT",
+    image: "/projects/bookit.jpg",
     description: "A platform to rent and reserve homes and cars.",
     tags: ["PHP", "MySQL"],
-  },
-  {
-    title: "MediConnect",
-    description: "Medical appointments with video consultations.",
-    tags: ["Next.js", "Supabase", "Prisma", "Twilio"],
-    link: "https://medi-connect-amber.vercel.app/home",
-    linkLabel: "View live",
-  },
-  {
-    title: "FootLink",
-    description:
-      "Flutter based mobile platform enabling match organization and skill based player discovery.",
-    tags: ["Flutter", "Firebase"],
-    link: "https://footlink-ochre.vercel.app/",
-    linkLabel: "View live",
-  },
-  {
-    title: "Job Matcher AI",
-    description:
-      "Optimization based matching system using A*, Genetic Algorithms, and Constraint Satisfaction.",
-    tags: ["Python", "A*", "CSP"],
-    link: "https://github.com/HassaneAitAhmed/Job-Matching-AI-Platform",
-    linkLabel: "GitHub",
   },
 ];
 
@@ -499,15 +522,24 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.08 }}
               viewport={{ once: true, margin: "-50px" }}
-              className="flex flex-col p-6 rounded-2xl border border-primary/10 bg-surface/40 hover:border-primary/25 hover:bg-surface/80 transition-colors duration-300"
+              className="flex flex-col overflow-hidden rounded-2xl border border-primary/10 bg-surface/40 hover:border-primary/25 hover:bg-surface/80 transition-colors duration-300"
             >
-              <h4 className="text-base font-semibold text-foreground mb-2">
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <h4 className="px-6 pt-6 text-base font-semibold text-foreground mb-2">
                 {project.title}
               </h4>
-              <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+              <p className="px-6 text-sm text-muted leading-relaxed mb-4 flex-1">
                 {project.description}
               </p>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="px-6 pb-6 flex flex-wrap items-center gap-2">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
